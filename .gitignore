@@ -1,0 +1,11 @@
+# Кэш эскизов Windows
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# Служебные файлы
+_dsh_write_test.txt
+.DS_Store
+
+# Системные папки
+$RECYCLE.BIN/
