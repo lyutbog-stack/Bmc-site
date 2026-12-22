@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Админка: меню прошивок | BMC</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container header__in">
+    <a class="logo" href="index.html" aria-label="BMC, на главную">
+      <span class="logo__mark">BMC</span>
+      <span class="logo__text"><b>mining solutions</b><small>админка</small></span>
+    </a>
+    <nav class="nav" aria-label="Навигация">
+      <a href="firmware.html" target="_blank" rel="noopener">Открыть страницу прошивок</a>
+    </nav>
+    <div class="header__actions">
+      <a class="btn btn--ghost btn--sm" href="index.html">На сайт</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="page-head">
+    <div class="container">
+      <div class="breadcrumbs">Служебная страница</div>
+      <h1>Меню прошивок</h1>
+      <p>Создавайте дерево прошивок по уровням «Производитель», «Официальная или сторонняя», «Серия устройств», «Модель», «Контрольная плата» и «SD или Web». Правки сохраняются в черновик браузера, а на сайт попадают после сохранения файла <code>data/firmware.js</code>.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="adm">
+        <div class="adm__panel">
+          <div class="adm__head">
+            <span>Дерево меню</span>
+            <span id="admCount">0</span>
+          </div>
+          <div class="adm__body">
+            <div class="adm__tree" id="admTree"></div>
+            <div class="adm__actions">
+              <button class="btn btn--primary" type="button" id="admAddRoot">Добавить производителя</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="adm__panel">
+          <div class="adm__head"><span>Свойства</span></div>
+          <div class="adm__body" id="admProps">
+            <p class="adm__empty">Выберите пункт в дереве.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="adm__panel" style="margin-top:28px">
+        <div class="adm__head"><span>Файл данных</span></div>
+        <div class="adm__body">
+          <div class="adm__actions">
+            <button class="btn btn--primary" type="button" id="admSave">Сохранить в data/firmware.js</button>
+            <button class="btn" type="button" id="admDownloadJs">Скачать firmware.js</button>
+            <button class="btn" type="button" id="admDownloadJson">Скачать JSON</button>
+            <button class="btn" type="button" id="admReset">Отменить изменения</button>
+          </div>
+          <div class="adm__msg" id="admMsg">Черновик загружается из браузера. Файл на диске не меняется, пока вы не сохраните.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__bottom" style="border-top:0;margin-top:0;padding-top:0">
+      <span>BMC, служебная страница. Не индексируется.</span>
+      <span id="year"></span>
+    </div>
+  </div>
+</footer>
+
+<script src="data/firmware.js"></script>
+<script src="assets/js/admin.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

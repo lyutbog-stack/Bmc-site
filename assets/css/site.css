@@ -23,7 +23,7 @@ body{
 }
 img{max-width:100%;height:auto;display:block}
 a{color:inherit;text-decoration:none}
-h1,h2,h3{margin:0 0 .5em;font-weight:700;color:var(--ink)}
+h1,h2,h3{margin:0 0 .5em;font-weight:700;color:var(--ink);overflow-wrap:break-word}
 h1{font-size:clamp(38px,5.6vw,72px);line-height:1.02;letter-spacing:-.035em}
 h2{font-size:clamp(28px,3.6vw,46px);line-height:1.08;letter-spacing:-.028em}
 h3{font-size:20px;line-height:1.25;letter-spacing:-.01em}
@@ -203,8 +203,9 @@ a.cta__handle:hover{color:var(--accent)}
   font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
   border:1px solid rgba(255,255,255,.4);
 }
-.hydro h2{color:#fff;font-size:clamp(26px,3vw,38px);margin-bottom:14px}
+.hydro h2{color:#fdfcfc;font-size:clamp(26px,3vw,38px);margin-bottom:14px}
 .hydro .lead{color:#d6d2c5;font-size:17px;margin-bottom:20px}
+.hydro h3{color:#fdfcfc;font-size:20px;margin-bottom:14px}
 .hydro ul{margin:0 0 28px}
 .hydro ul li{
   display:flex;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.18);
@@ -297,6 +298,96 @@ a.cta__handle:hover{color:var(--accent)}
   font:12px/1.5 var(--mono);color:#8d897c;
 }
 
+/* ---------- firmware cascade ---------- */
+.fw{
+  display:flex;align-items:stretch;overflow-x:auto;
+  border:1px solid var(--ink);background:var(--paper);
+  min-height:360px;-webkit-overflow-scrolling:touch;
+}
+.fw__col{
+  flex:0 0 auto;width:280px;border-right:1px solid var(--line);
+  padding-bottom:10px;animation:fwIn .22s var(--ease) both;
+}
+.fw__col:last-child{border-right:0}
+@keyframes fwIn{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+.fw__col-head{
+  padding:14px 18px 10px;
+  font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);
+  border-bottom:1px solid var(--line);margin-bottom:6px;
+}
+.fw__item{
+  display:block;width:100%;text-align:left;
+  padding:11px 18px;border:0;border-left:2px solid transparent;
+  background:none;cursor:pointer;color:var(--ink);font-family:inherit;
+  transition:background .15s ease,border-color .15s ease;
+}
+.fw__item:hover,.fw__item:focus-visible{background:#fff;border-left-color:var(--accent)}
+.fw__item[aria-expanded="true"],.fw__item[aria-pressed="true"]{
+  background:#fff;border-left-color:var(--accent);
+}
+.fw__item[aria-pressed="true"] .fw__name{font-weight:700}
+.fw__name{display:block;font-size:15.5px;font-weight:600;line-height:1.3}
+.fw__sub{display:block;margin-top:2px;font:12px/1.3 var(--mono);color:var(--mute)}
+.fw__item--group .fw__name::after{content:"\203A";float:right;color:var(--mute)}
+
+.fw-result{
+  margin-top:24px;padding:28px 30px;border:1px solid var(--ink);background:#fff;
+  animation:rise .3s var(--ease) both;
+}
+.fw-result__path{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.fw-result h2{font-size:28px;margin-bottom:8px}
+.fw-result__note{color:var(--ink-2);max-width:620px;margin-bottom:22px}
+
+/* ---------- admin ---------- */
+.adm{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+.adm__panel{border:1px solid var(--ink);background:var(--paper)}
+.adm__head{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding:13px 18px;border-bottom:1px solid var(--ink);
+  font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+}
+.adm__body{padding:14px 18px}
+.adm__tree ul{list-style:none;margin:0;padding-left:18px;border-left:1px dashed var(--line)}
+.adm__tree > ul{padding-left:0;border-left:0}
+.adm__node{
+  display:flex;align-items:center;gap:8px;width:100%;text-align:left;
+  padding:8px 10px;background:none;border:1px solid transparent;border-radius:2px;
+  font:inherit;font-size:15px;color:var(--ink);cursor:pointer;
+}
+.adm__node:hover{background:#fff;border-color:var(--line)}
+.adm__node[aria-selected="true"]{background:#fff;border-color:var(--ink)}
+.adm__node b{font-weight:600}
+.adm__node small{margin-left:auto;font:11px/1 var(--mono);color:var(--mute);white-space:nowrap}
+.adm__dot{flex:0 0 auto;width:7px;height:7px;background:var(--line)}
+.adm__node--fw .adm__dot{background:var(--accent)}
+.adm__field{display:block;margin-bottom:16px}
+.adm__field span{display:block;margin-bottom:6px;font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.adm__field input,.adm__field textarea{
+  width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:2px;
+  background:#fff;font:inherit;font-size:15px;color:var(--ink);
+}
+.adm__field input:focus,.adm__field textarea:focus{outline:none;border-color:var(--ink)}
+.adm__field textarea{resize:vertical;min-height:76px}
+.adm__actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.adm__actions .btn{width:auto;padding:9px 14px;font-size:13.5px}
+.adm__actions .btn::after{display:none}
+.adm__msg{
+  margin-top:14px;padding:10px 12px;border:1px solid var(--line);background:#fff;
+  font:13px/1.5 var(--mono);color:var(--ink-2);
+}
+.adm__msg--ok{border-color:#0f8a5f;color:#0f6a49}
+.adm__msg--warn{border-color:var(--accent);color:var(--accent-d)}
+.adm__empty{color:var(--mute);font-size:15px}
+
+@media (max-width:1000px){
+  .adm{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  .fw__col{width:230px}
+  .fw-result{padding:22px}
+  .fw-result h2{font-size:24px}
+}
+
 /* ---------- responsive ---------- */
 @media (max-width:1000px){
   .section{padding:72px 0}
@@ -328,6 +419,8 @@ a.cta__handle:hover{color:var(--accent)}
   .btn{width:100%}
   .btn--sm{width:auto}
   .page-head{padding:48px 0 40px}
+  /* на узком экране длинные заголовки вроде «Политика конфиденциальности» переполняли страницу */
+  .page-head h1{font-size:clamp(30px,8vw,38px)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}

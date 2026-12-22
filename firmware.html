@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прошивки ASIC: Whatsminer, Antminer | BMC</title>
+<meta name="description" content="Прошивки для ASIC Whatsminer и Antminer: стоковая, разгон, даунвольт, восстановление. Выберите производителя, серию и модель.">
+<link rel="canonical" href="https://example.ru/firmware.html">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="BMC">
+<meta property="og:title" content="Прошивки ASIC: Whatsminer, Antminer | BMC">
+<meta property="og:description" content="Подбор прошивки по производителю, серии и модели.">
+</head>
+<body>
+
+<header class="header">
+  <div class="container header__in">
+    <a class="logo" href="index.html" aria-label="BMC, на главную">
+      <span class="logo__mark">BMC</span>
+      <span class="logo__text"><b>mining solutions</b><small>Красноярск</small></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="index.html">Главная</a>
+      <a href="cryptoheat.html">Криптотопление</a>
+      <a href="firmware.html" aria-current="page">Прошивки</a>
+      <a href="repair.html">Ремонт</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+    <div class="header__actions">
+      <a class="header__phone" href="tel:+79330241414">+7 933 024 1414</a>
+      <a class="btn btn--tg btn--sm" href="https://t.me/bmczakaz" target="_blank" rel="noopener">Написать</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <div class="page-head">
+    <div class="container">
+      <div class="breadcrumbs"><a href="index.html">Главная</a> / Прошивки</div>
+      <h1>Прошивки</h1>
+      <p>Выберите производителя, тип прошивки, серию, модель и плату управления. Наведите на пункт, чтобы раскрыть следующий уровень.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="fw" id="fw" aria-label="Выбор прошивки"></div>
+      <noscript><p style="margin-top:20px">Для выбора прошивки включите JavaScript или напишите нам в Telegram.</p></noscript>
+
+      <div class="fw-result" id="fwResult" hidden aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section section--rule">
+    <div class="container">
+      <div class="head">
+        <div class="kicker">Перед прошивкой</div>
+        <h2>Что проверить</h2>
+        <p>Прошивка ставится на конкретную плату управления. Неверная версия может вывести оборудование из строя.</p>
+      </div>
+      <dl class="spec spec--wide">
+        <div class="spec__head"><span>Параметр</span><span>Зачем это знать</span></div>
+        <div class="spec__row"><dt>Плата управления</dt><dd>Для одной модели бывают разные платы. Версия прошивки подбирается под неё.</dd></div>
+        <div class="spec__row"><dt>Охлаждение</dt><dd>Воздушная и гидро версии прошиваются разными файлами.</dd></div>
+        <div class="spec__row"><dt>Блок питания</dt><dd>При разгоне потребление растёт, блок должен держать нагрузку.</dd></div>
+        <div class="spec__row"><dt>Температура</dt><dd>Помещение должно справляться с теплом. Иначе разгон приведёт к просадке.</dd></div>
+        <div class="spec__row"><dt>Гарантия</dt><dd>Сторонняя прошивка снимает заводскую гарантию. Для нового оборудования это важно.</dd></div>
+      </dl>
+      <div class="strip">
+        <p>Не нашли свою модель или не уверены в версии? Пришлите модель и версию платы, подскажем.</p>
+        <div class="btn-row">
+          <a class="btn btn--tg" href="https://t.me/bmczakaz" target="_blank" rel="noopener">Написать в Telegram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__in">
+      <div>
+        <b>BMC</b>
+        <p style="margin-top:10px;max-width:320px">Продажа нового и БУ майнинг-оборудования, ремонт ASIC. Красноярск, доставка по России.</p>
+      </div>
+      <div>
+        <div class="footer__title">Контакты</div>
+        <ul>
+          <li><a href="tel:+79330241414">+7 933 024 1414</a></li>
+          <li><a href="https://t.me/bmczakaz" target="_blank" rel="noopener">Telegram: @bmczakaz</a></li>
+          <li><a href="https://t.me/bmcprice" target="_blank" rel="noopener">Прайс: @bmcprice</a></li>
+          <li>Красноярск, ул. Дубровинского, 112/2</li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__title">Разделы</div>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="cryptoheat.html">Криптотопление</a></li>
+          <li><a href="firmware.html">Прошивки</a></li>
+          <li><a href="repair.html">Ремонт</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+          <li><a href="privacy.html">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year">2026</span> BMC. Все права защищены.</span>
+      <span>Информация на сайте не является публичной офертой.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="data/firmware.js"></script>
+<script src="assets/js/firmware.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
